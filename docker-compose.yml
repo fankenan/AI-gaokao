@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  # Qdrant 向量数据库
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: ai-gaokao-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # AI-gaokao 应用
+  app:
+    build: .
+    container_name: ai-gaokao-app
+    ports:
+      - "8080:8080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - KNOWLEDGE_ROOT=/data/gaokao-repo
+      - SCORE_DB_PATH=/data/gaokao-repo/07_录取数据/gaokao_2025.db
+      - QDRANT_URL=http://qdrant:6333
+      - EMBEDDING_URL=${EMBEDDING_URL:-http://host.docker.internal:1234/v1/embeddings}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-qwen3-embedding-4b}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai-compatible}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+    volumes:
+      - ${KNOWLEDGE_ROOT:-./knowledge}:/data/gaokao-repo:ro
+      - ./data:/app/data
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  qdrant_data:

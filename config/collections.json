@@ -1,0 +1,52 @@
+{
+  "collections": [
+    {
+      "name": "gaokao_policies_rules",
+      "sourceFolders": ["01_政策规则"],
+      "stagingFolder": "staging/policies_rules",
+      "description": "政策规则、赋分、提前批、特招、公费定向等规则层",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    },
+    {
+      "name": "gaokao_province_data",
+      "sourceFolders": ["02_省份数据"],
+      "stagingFolder": "staging/province_data",
+      "description": "各省录取数据总览、历史数据口径和官方核对入口",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    },
+    {
+      "name": "gaokao_schools",
+      "sourceFolders": ["03_院校库"],
+      "stagingFolder": "staging/schools",
+      "description": "学校画像、优势专业、报考风险、分省总表",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    },
+    {
+      "name": "gaokao_majors",
+      "sourceFolders": ["04_专业库"],
+      "stagingFolder": "staging/majors",
+      "description": "专业优缺点、前景、家庭约束、发展路线、学校分层参考",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    },
+    {
+      "name": "gaokao_style_cases",
+      "sourceFolders": ["05_张雪峰风格库", "06_案例库"],
+      "stagingFolder": "staging/style_cases",
+      "description": "张雪峰风格、家庭约束标签、情绪沟通模板、案例库",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    },
+    {
+      "name": "gaokao_score_rules",
+      "sourceFolders": ["07_录取数据"],
+      "stagingFolder": "staging/score_rules",
+      "description": "07 的规则页和索引页，不包含原始数据库文件",
+      "recommendedDistance": "Cosine",
+      "embeddingDimension": 2560
+    }
+  ]
+}

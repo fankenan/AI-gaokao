@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  background: var(--semi-color-bg-0);
+  color: var(--semi-color-text-0);
+}
+
+#root { min-height: 100vh; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
